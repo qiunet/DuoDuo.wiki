@@ -20,7 +20,7 @@
 * Rsp     Rsponse 响应
 * Push    推送
 
-
+## 服务器推荐项目结构
 ![服务器项目结构](/qiunet/DuoDuo/raw/master/all/img/ServerConstructor.png)
 
 ## 思路
