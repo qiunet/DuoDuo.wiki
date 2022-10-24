@@ -4,7 +4,7 @@
 
 在启动前, 需要先调用[ClassScanner](ClassScanner) 将准备工作准备好.
 
-```
+```java
 ClassScanner.getInstance(ScannerType.SERVER)
 .addParam(ScannerParamKey.SERVER_NODE_REDIS_INSTANCE_SUPPLIER, RedisGlobalUtil::getInstance)
 .scanner("com.xy.game");
