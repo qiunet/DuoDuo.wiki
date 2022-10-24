@@ -21,7 +21,7 @@
 * Push    推送
 
 ## 服务器推荐项目结构
-![服务器项目结构](/qiunet/DuoDuo/raw/master/all/img/ServerConstructor.png)
+![服务器项目结构](https://github.com/qiunet/DuoDuo/raw/master/all/img/ServerConstructor.png)
 
 ## 思路
   1. 玩家会在Redis有一份简要数据
