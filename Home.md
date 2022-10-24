@@ -3,10 +3,10 @@
 1. [前言](introduction)
 2. 启动准备
 3. [服务启动](bootstrap)
-4. ServerHook
-5. StartupContect
-6. ProtocolHeader
-7. [ClassScanner](class_scanner)
-8. 配置读取
-9. [压测数据](stress_testing_record)
-10. [示例工程](https://github.com/qiunet/DuoDuoExample)
+4. 服务钩子ServerHook
+5. 启动上下文StartupContect
+6. 协议头ProtocolHeader
+7. [类扫描处理ClassScanner](class_scanner)
+8. 游戏配置读取
+9. [游戏压测数据](stress_testing_record)
+10. [DuoDuo示例工程](https://github.com/qiunet/DuoDuoExample)
