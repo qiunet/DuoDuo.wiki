@@ -32,3 +32,4 @@
   5. PlayerId 由3部分组成. 自增ID+ServerId+ServerId(位数)例如: 12112 自增id为12  服务id = 11 serverId位数=2
   6. 每个服务启动时候, 注册状态到Redis. 并且定时更新(ServerId 最后更新时间 服务器在线人数等)
    
+## [DuoDuo示例工程](https://github.com/qiunet/DuoDuoExample)
