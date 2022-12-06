@@ -16,7 +16,7 @@
 
 > server.conf 包含DuoDuo启动需要的大部分配置, 是必须的, 放在classpath根目录. 详细请查看server.conf[详细配置说明](server_conf)
 
-5. 定义启动类
+5. 定义启动类(Main 入口)
    > 以下为简单描述. 具体请参考[服务启动](bootstrap).在工程的main方法里面加入如下逻辑.
    1. 添加扫描
    > ClassScanner.getInstance(ScannerType.SERVER)
