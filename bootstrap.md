@@ -7,7 +7,7 @@
 ```java
 ClassScanner.getInstance(ScannerType.SERVER)
 .addParam(ScannerParamKey.SERVER_NODE_REDIS_INSTANCE_SUPPLIER, RedisGlobalUtil::getInstance)
-.scanner("com.xy.game");
+.scanner("com.game.server");
 ```
 
 这里需要把你的项目包前缀传入, 还有作为各个节点通讯中间的Redis.
@@ -31,5 +31,3 @@ server.tcpListener(TcpBootstrapParams.custom()
   .build())
   .await();
 ```
-
-## Server.conf
