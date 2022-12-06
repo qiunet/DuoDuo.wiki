@@ -7,7 +7,7 @@
 5. [启动上下文StartupContect](startup_context)
 6. [协议头ProtocolHeader](protocol_header)
 7. [类扫描处理ClassScanner](class_scanner)
-8. [协议数据对象](channel_data)
+8. [协议对象](channel_data)
 9. [Do Bo 自动生成](project_init)
 10. [游戏配置读取](cfg_reader)
 11. [奖励消耗格式](reward_consume)
