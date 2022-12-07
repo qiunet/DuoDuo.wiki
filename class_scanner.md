@@ -22,3 +22,8 @@
 ## 参数传入
 &emsp;&emsp;`ClassScanner` 可以通过 `addParam` 传入一组参数, 参数会传递给每一个 `IApplicationContextAware` 的 `setApplicationContext` 方法. 可以在
 `IApplicationContextAware`被调用到的时候, 获取一些额外的信息!
+
+## 示例
+    ClassScanner.getInstance(ScannerType.SERVER)
+    .addParam(ScannerParamKey.SERVER_NODE_REDIS_INSTANCE_SUPPLIER, RedisGlobalUtil::getInstance)
+    .scanner("com.game.server");
