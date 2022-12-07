@@ -19,17 +19,17 @@ ServerBootStrap 作为 DuoDuo启动类, 支持Tcp  Http  WebSocket  Kcp 等协�
 
 **ServerBootStrap** 使用 `createBootstrap(Hook)` 创建实例. 使用`listener(ServerBootstrapConfig)` 监听服务, `listener`可以多次调用. 最后使用`await()` 实现服务主线程阻塞. 
 
-## Hook
+## [Hook](server_hook)
 Hook 既钩子, 指定部分参数, 在`ServerBootStrap` 会启动一个udp服务 , 接收来自本机的指令. 默认的指令有 **停服 服务器过期  热更新代码 热更新配置**, 以及一个`custom(string)` 实现自定义逻辑.
 
 
 ## `listener`
 `listener` 可以传入一个`ServerBootStrapConfig`, 可以定制出各种协议监听. 
-### ServerBootStrapConfig 
+### [ServerBootStrapConfig](server_bootstrap_config) 
   `ServerBootStrapConfig.newBuild()` 需要传入端口和服务名, 之后可以根据需要, 进行定制. 大部分的参数都是默认的, 可以直接上线使用! 
 
   
-### IStartupContext 
+### [IStartupContext](startup_context) 
   StartupContext 定义了一些DuoDuo运行过程中, 可能需要处理的情况, 比如异常如何处理. 比如每个客户端的请求都会判断是否可以处理.
 
 
