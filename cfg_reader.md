@@ -182,3 +182,9 @@ Cfg中的自定义数据类型需要自定义转换类Convert，根据类型选�
 		return itemMap.getCfgById(id);
 	}
 ```
+
+## [DTools](https://github.com/qiunet/DTools)
+[DTools](https://github.com/qiunet/DTools) 是集转换配置 AI编辑 各种小工具的一个软件. Excel按照一定的格式, 可以在里面转换出来我们需要的json.  
+
+界面:
+![界面](https://raw.githubusercontent.com/qiunet/DTools/main/img/ExcelToCfg.png)
