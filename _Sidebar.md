@@ -5,7 +5,7 @@
 3. [服务启动](bootstrap)
 4. [服务钩子ServerHook](server_hook)
 5. [启动上下文StartupContext](startup_context)
-6. [服务启动参数](server_bootstrap_config)
+6. [服务启动配置](server_bootstrap_config)
 7. [协议头ProtocolHeader](protocol_header)
 8. [类扫描处理ClassScanner](class_scanner)
 9. [事件监听](event_listener)

@@ -24,12 +24,13 @@ ClassScanner.getInstance(ScannerType.SERVER)
 
 
 ## `listener`
-&emsp;&emsp;`listener` 可以传入一个`ServerBootStrapConfig`, 可以定制出各种协议监听. 
-### [ServerBootStrapConfig](server_bootstrap_config) 
+&emsp;&emsp;`listener` 可以传入一个`ServerBootStrapConfig`, 可以定制出各种协议监听. 目前支持一个端口同时支持**Http Ws Tcp Kcp**四种协议!
+
+* ### [ServerBootStrapConfig](server_bootstrap_config) 
   &emsp;&emsp;`ServerBootStrapConfig.newBuild()` 需要传入端口和服务名, 之后可以根据需要, 进行定制. 大部分的参数都是默认的, 可以直接上线使用! 
 
   
-### [IStartupContext](startup_context) 
+* ### [IStartupContext](startup_context) 
   &emsp;&emsp;StartupContext 定义了一些DuoDuo运行过程中, 可能需要处理的情况, 比如异常如何处理. 比如每个客户端的请求都会判断是否可以处理.
 
 
