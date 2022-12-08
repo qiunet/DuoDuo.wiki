@@ -12,7 +12,7 @@
 10. [事件观察者](observer_support)
 11. [协议对象](channel_data)
 12. [角色逻辑类](message_actor)
-13. [Do Bo 自动生成](project_init)
+13. [部分代码生成](project_init)
 14. [proto文件生成](proto_generate)
 15. [游戏配置读取](cfg_reader)
 16. [奖励消耗格式](reward_consume)
