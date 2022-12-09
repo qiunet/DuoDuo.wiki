@@ -3,6 +3,7 @@
 > 钩子程序是作为跟随服务一起启动的一个udp监听, 仅监听本机udp连接. 钩子默认了几个命令处理, 也支持自定义.
 
 ## 钩子接口
+
 * **关停服务** `getShutdownMsg`
   > 关闭整个虚拟机
 * **热更配置** `getReloadCfgMsg`
@@ -18,3 +19,9 @@
    >>  The redefinition must not add, remove or rename fields or methods, change the signatures of methods, or change inheritance
 * **自定义** `custom`
   > 通过传入的命令. 自己去定义逻辑. 
+
+
+  ## 入口
+    `BootstrapServer.sendHookMsg(port, msg)` 在main中往钩子的端口发送msg即可!  
+    linux系统下, 也可以使用命令`echo 指令 | nc -u 127.0.0.1 hookPort` 来发送对应的指令
+    
