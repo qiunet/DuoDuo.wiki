@@ -1,5 +1,6 @@
 # 事件观察者
-&emsp;&emsp;Event listener有个局限, 没法对一个对象进行粒度细化的事件增删. 所以就有了`ObserverSupport`, `ObserverSupport`可以对某个MessageHandler以对象为粒度进行某个事件的attach remove等操作!
+&emsp;&emsp;Event listener有个局限, 没法对一个对象进行粒度细化的事件增删. 所以就有了`ObserverSupport`, `ObserverSupport`可以对某个MessageHandler以对象为粒度进行某个事件的attach remove等操作! 
+> 注意, `IObserver`的添加是运行时添加和移除, 跟event listener有区别!
 
 ## IObserver
 &emsp;&emsp; 观察者接口, 所有观察者需要实现该接口. 然后attach到`ObserverSupport`, 接口或者类结构自定义, 最终也是fire地方根据class, 提供Consume来调用定义的方法!
