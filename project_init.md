@@ -1,4 +1,4 @@
-# 部分代码生成
+# 基础代码生成
 &emsp;&emsp;`Do`是DataBase Object, 和数据库的表字段一一对应.  `Bo`是Business Object. 属于在Do上封装一层后给业务使用.   
 &emsp;&emsp;以往和数据库以及Redis的交互, 以前常常会漏掉一些字段, 导致比较严重的bug. 所以在`DuoDuo`希望可以一处配置, 然后代码生成来解决一致性问题.
 所有的数据结构分为EntityList 和 Entity. 里面再区分 Cache. Db 和 Redis 三种数据源.  
