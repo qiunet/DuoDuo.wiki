@@ -1,7 +1,7 @@
 # Server.conf
 
 ## server
-Hocon 格式的服务器自身配置, 配置当前服务的端口. 模式等. 需要放到classpath根目录,名字不能改变!   
+Hocon 格式的[服务器自身配置](config), 配置当前服务的端口. 模式等. 需要放到classpath根目录,名字不能改变!   
 使用时候为 `ServerConfig.instance.get(key)`即可!
 
 ### type (服务器类型)
