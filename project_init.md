@@ -4,6 +4,15 @@
 所有的数据结构分为EntityList 和 Entity. 里面再区分 Cache. Db 和 Redis 三种数据源.  
 &emsp;&emsp;`DuoDuo`定义采用有xsd来约束的xml格式.然后另起一个main类, 调用DuoDuo的`ProjectInit`分析, 最终通过`velocity`模板来生成!
 
+需要引入jar:  
+
+    <dependency>
+        <groupId>io.github.qiunet</groupId>
+        <artifactId>ProjectInit</artifactId>
+        <version>${duoduo.version}</version>
+    </dependency>
+
+
 ### 结构类型
 * `IEntity`
   > 定义返回主键值`key()`的方法!  

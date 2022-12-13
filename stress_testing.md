@@ -2,8 +2,15 @@
 
 &emsp;&emsp;压测能及时的发现业务中的隐患, 能够提前知道游戏大概的承载, 以便运维根据玩家数据进行机器增减! DuoDuo使用的行为树模拟玩家的操作, 机器人(Robot)每m毫秒进行一次决策, 从根节点开始根据各种条件, 选择一个行为(IBehaviorAction)进行.
 
+## 准备
+引入jar包:  
 
-## 配置 
+    <dependency>
+        <groupId>io.github.qiunet</groupId>
+        <artifactId>GameTest</artifactId>
+        <version>${duoduo.version}</version>
+    </dependency>
+
 在server.conf加入如下配置
 
     robot: {
