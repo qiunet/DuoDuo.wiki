@@ -4,7 +4,7 @@
 
 ## 钩子接口
 
-* **关停服务** `getShutdownMsg`
+* **[关停服务](server_shutdown)** `getShutdownMsg`
   > 关闭整个虚拟机
 * **热更配置** `getReloadCfgMsg`
   > 配置数据热更新 
