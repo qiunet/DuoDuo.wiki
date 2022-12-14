@@ -4,12 +4,12 @@
 
 -----
 
-## 事件数据 `IEventData`
-&emsp;&emsp;首先要定义一个事件, 需要实现`IEventData`. 对象里面的数据是分发时候传入, 其它模块处理需要的! 具体数据由子类实现定义.
+## 事件数据 `IListenerEvent`
+&emsp;&emsp;首先要定义一个事件, 需要实现`IListenerEvent`. 对象里面的数据是分发时候传入, 其它模块处理需要的! 具体数据由子类实现定义.
 
 
 ### 触发事件
-&emsp;&emsp;事件的触发, 可以是调用事件对象的`fireEventHandler()`方法. 也可以自己去调用 `EventManager.fireEventHandler(IEventData)`. 事件的调用是同步的. 如果需要异步处理, 需要自己添加对应逻辑. 例如: `PlayerActor.fireAsyncEvent()` 就是异步处理!
+&emsp;&emsp;事件的触发, 可以是调用事件对象的`fireEventHandler()`方法. 也可以自己去调用 `EventManager.fireEventHandler(IListenerEvent)`. 事件的调用是同步的. 如果需要异步处理, 需要自己添加对应逻辑. 例如: `PlayerActor.fireAsyncEvent()` 就是异步处理!
 
 -----
 

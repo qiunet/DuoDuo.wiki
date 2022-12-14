@@ -18,4 +18,4 @@
 &emsp;&emsp;服务器的操作会触发对应的事件, 各个模块如果有需要, 请监听事件做出响应的处理.
 * close `ServerClosedEvent`
 * deprecate `ServerDeprecatedEvent`
-* shutdown `ServerShutdownEventData`
+* shutdown `ServerShutdownEvent`
