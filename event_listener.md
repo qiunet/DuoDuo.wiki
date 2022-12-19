@@ -23,3 +23,11 @@
 
 
 
+# 系统事件
+列举一部分DuoDuo定义的事件:  
+* `NewDayEvent` 每日零点触发
+* `ServerStartupEvent` 启服触发
+* `ServerShutdownEvent` 停服事件
+* `ServerStartupCompleteEvent` 完全启动后的事件. 所有事情都准备好了.
+* `ServerDeprecatedEvent` 服务器作废事件
+* `ClientPingEvent` 客户端 ping的事件 
