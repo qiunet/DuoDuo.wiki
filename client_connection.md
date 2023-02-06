@@ -18,3 +18,7 @@
 
 ## 空连接处理
 服务器会在长连接建立后, 给出20秒时间等待后续的请求, 如果没有请求, 服务器会终止该连接!
+
+## 连接断开
+服务器断开的连接会有`PlayerLogoutPush`推送. 包含一个`cause`用来判断断开的原因. 具体查看[`CloseCause`](https://github.com/qiunet/DuoDuo/blob/master/FlashHandler/src/main/java/org/qiunet/flash/handler/netty/server/constants/CloseCause.java)枚举!    
+一般客户端会根据cause, 做出不同的处理.
