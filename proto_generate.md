@@ -23,7 +23,7 @@
   -  DEFAULT_PROTO_PACKAGE 修改默认的proto package. 默认值 proto
   -  OUTPUT_PROTOCOL_LIST_ENUM 生成一个所有协议的 枚举
   -  ENUM_TO_INT 枚举 转成 int值.
-  -  OUTPUT_PROTOCOL_MAPPING_MD 生成协议的映射markdown文件
+  -  OUTPUT_PROTOCOL_MAPPING_MD 生成协议的映射markdown文件(可以放到git上供客户端查看)
   -  COMPATIBLE_CHECK 检查当前生成版本和当前已有版本的兼容性
 
 ## 示例
