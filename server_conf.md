@@ -24,7 +24,7 @@ server.id规则:
 
 ### 端口
 * server_port 对外服务器的端口.
-* node_port 服务器和服务器间通讯端口.
+* node_port [服务间节点通讯](server_node)端口.
     
 
 ## redis
