@@ -31,3 +31,6 @@
 * `ServerStartupCompleteEvent` 完全启动后的事件. 所有事情都准备好了.
 * `ServerDeprecatedEvent` 服务器作废事件
 * `ClientPingEvent` 客户端 ping的事件 
+
+## 玩家事件
+玩家的事件继承自`UserEvent`, 是在玩家的线程执行, 玩家事件包含玩家本身的对象. 

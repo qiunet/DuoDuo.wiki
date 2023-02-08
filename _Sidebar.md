@@ -27,4 +27,5 @@
 25. [断线重连处理](reconnection)
 26. [压力测试](stress_testing)
 27. [游戏压测数据](stress_testing_record)
-28. [DuoDuo示例工程](https://github.com/qiunet/DuoDuoExample)
+28. [数学公式](formula)
+29. [DuoDuo示例工程](https://github.com/qiunet/DuoDuoExample)
