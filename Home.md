@@ -14,7 +14,7 @@
 * Handler   处理请求的逻辑类. 一个请求一个handler
 * BehaviorBuilder 一个模块的行为组织
 * Action  测试行为动作 
-* Cfg     配置文件
+* Cfg     [配置文件](cfg_reader)
 * Req     Request 请求
 * Rsp     Rsponse 响应
 * Push    推送
