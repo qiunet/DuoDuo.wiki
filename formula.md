@@ -12,3 +12,9 @@ DuoDuo 能提供策划使用的数学公式分解以及计算, 一般使用场�
 * 参与计算双方属性 己方: self  对方: target
 * log 示例: `log(表达式)`
 * sqrt 示例: `sqrt(表达式)`
+
+## 示例
+    String str = "4 * (5 + log(5 + 15.0855))";
+    // String str = "[(3 + 6), (5 + 20)]";
+    IFormula parse = FormulaParseManager.parse(str);
+	double cal = parse.cal();
