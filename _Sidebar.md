@@ -30,4 +30,6 @@
 28. [游戏压测数据](stress_testing_record)
 29. [数学公式](formula)
 30. [敏感词处理](bad_word)
-31. [DuoDuo示例工程](https://github.com/qiunet/DuoDuoExample)
+31. [什么是零拷贝(zero copy)](zero_copy)
+32. [为什么要用对象缓存](object_pool)
+33. [DuoDuo示例工程](https://github.com/qiunet/DuoDuoExample)
