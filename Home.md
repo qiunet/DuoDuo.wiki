@@ -11,7 +11,7 @@
 * Bo Business Object 业务对象(阿里规范), 给业务提供支持的对象
 * DataSupport 操作数据的类, 会自动搞定异步更新等问题
 * Service    处理业务的一些公用方法
-* Handler   处理请求的逻辑类. 一个请求一个handler
+* Handler   [处理请求的逻辑类. 一个请求一个handler](handler)
 * BehaviorBuilder 一个模块的行为组织
 * Action  测试行为动作 
 * Cfg     [配置文件](cfg_reader)
