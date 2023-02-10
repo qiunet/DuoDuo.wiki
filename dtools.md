@@ -1,6 +1,8 @@
 # [DTools](https://github.com/qiunet/DTools)
 &emsp;&emsp;与DuoDuo搭配的开发工具, 具备Excel配置数据转换json, 行为树编辑器, 账号登录, 协议联调, GM命令发送, 以及各种方便服务端开发的小工具(比如: json查看  正则表达式等)!
 
+`DTools 登录流程是按照现有业务来做的, 需要改登录那块的流程才能适配其它项目!`
+
 
 ## 配置
 DuoDuo采用的Excel来配置, 需要有固定的文件头和严格的命名规则! 文件名为: `中文描述_英文描述.xlsx`. 最终生成的文件为: `英文描述_sheet名.json`
