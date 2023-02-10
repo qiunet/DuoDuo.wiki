@@ -12,7 +12,7 @@
 
 
 ## 是否可以使用Kcp做所有业务的处理?
-> &emsp;&emsp;UDP是没有连接状态的, 所以需要采用别的方法来间接管理会话.
-> KcpNetty 是使用remoteAddress 做key来管理Channel! 但是udp是无连接状态的, 系统不会跟踪remote address和保证其准确性!
-> kcp本身推荐使用 conv 来管理, 是一个int值. 理论上来讲, 我知道你的conv就能冒充你的身份进行请求.
-所以结论是: kcp仅仅适合用来做一些不重要数据的同步和其它数据的下发! 不推荐用来处理所有业务!
+> &emsp;&emsp;UDP是没有连接状态的, 所以需要采用别的方法来间接管理会话.  
+> &emsp;&emsp;KcpNetty 是使用`remoteAddress` 做key来管理Channel! 但是udp是无连接状态的, 系统不会跟踪remote address和保证其准确性!  
+> &emsp;&emsp;kcp本身推荐使用 `conv` 来管理, 是一个int值. 理论上来讲, 我知道你的conv就能冒充你的身份进行请求.  
+&emsp;&emsp;所以结论是: kcp仅仅适合用来做一些不重要数据的同步和其它数据的下发! 不推荐用来处理所有业务!
