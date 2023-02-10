@@ -29,14 +29,16 @@
 27. [压力测试](stress_testing)
 28. [数学公式](formula)
 29. [敏感词处理](bad_word)
-30. [DTools工具](dtools)
+30. [服务结构](server_struction)
+31. [DTools工具](dtools)
     
 ### 附录
 1. [游戏压测数据](stress_testing_record)
 2. [什么是零拷贝(zero copy)](zero_copy)
 3. [为什么要用对象缓存](object_pool)
 4. [KcpNetty](kcp_netty)
-5. [Netty flush做了什么](netty_flush)
+5. [分布式Redis锁](redis_lock)
+6. [Netty flush做了什么](netty_flush)
 
 
 ### 示例
