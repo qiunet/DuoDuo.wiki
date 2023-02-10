@@ -27,9 +27,16 @@
 25. [客户端连接](client_connection)
 26. [断线重连处理](reconnection)
 27. [压力测试](stress_testing)
-28. [游戏压测数据](stress_testing_record)
-29. [数学公式](formula)
-30. [敏感词处理](bad_word)
-31. [什么是零拷贝(zero copy)](zero_copy)
-32. [为什么要用对象缓存](object_pool)
-33. [DuoDuo示例工程](https://github.com/qiunet/DuoDuoExample)
+28. [数学公式](formula)
+29. [敏感词处理](bad_word)
+    
+### 附录
+1. [游戏压测数据](stress_testing_record)
+2. [什么是零拷贝(zero copy)](zero_copy)
+3. [为什么要用对象缓存](object_pool)
+4. [KcpNetty](kcp_netty)
+5. [Netty flush做了什么](netty_flush)
+
+
+### 示例
+1.  [DuoDuo示例工程](https://github.com/qiunet/DuoDuoExample)
