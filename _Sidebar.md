@@ -39,6 +39,7 @@
 4. [KcpNetty](kcp_netty)
 5. [分布式Redis锁](redis_lock)
 6. [Netty flush做了什么](netty_flush)
+7. [Kcp是如何保证可靠的?](reliable_kcp)
 
 
 ### 示例
