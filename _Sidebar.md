@@ -39,4 +39,4 @@
 
 
 ### 示例
-1.  [DuoDuo示例工程](https://github.com/qiunet/DuoDuoExample)
+[DuoDuo示例工程](https://github.com/qiunet/DuoDuoExample)
