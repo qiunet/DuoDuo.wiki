@@ -23,8 +23,9 @@ DuoDuo采用的Excel来配置, 需要有固定的文件头和严格的命名规�
 
 ### sheet 规则
 1. sheet 如果为end . 后面的内容就不会读取.
-2. sheet 名包含 `c.` 表示仅客户端需要. `s.` 表示仅服务器需要
-3. sheet 名包含其它比如`lua.` 表示客户端需要按照lua输出. 会去 home目录下的`.dTools/ejs` 找对应的ejs模板
+2. sheet 如果开头为 # 该sheet忽略.不读取
+3. sheet 名包含 `c.` 表示仅客户端需要. `s.` 表示仅服务器需要
+4. sheet 名包含其它比如`lua.` 表示客户端需要按照lua输出. 会去 home目录下的`.dTools/ejs` 找对应的ejs模板
 
 
 ## 工具
