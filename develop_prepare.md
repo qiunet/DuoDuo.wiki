@@ -12,11 +12,11 @@
     <version>${version}</version>
 </dependency>
 ```
-4. 定义启动需要配置server.conf
+4. 定义启动需要配置[server.conf](server_conf)
 
 > server.conf 包含DuoDuo启动需要的大部分配置, 是必须的, 放在classpath根目录. 详细请查看server.conf[详细配置说明](server_conf)
 
-5. 定义启动类(Main 入口)
+5. 定义[启动类](bootstrap)(Main 入口)
    > 以下为简单描述. 具体请参考[服务启动](bootstrap).在工程的main方法里面加入如下逻辑.
    1. 添加扫描
    > ClassScanner.getInstance(ScannerType.SERVER)
@@ -31,4 +31,6 @@
     .listener(bootstrap config)  // 第一个监听的服务  
     .listener(bootstrap config)  // 第二个监听的服务  
     .await();
+
+6. [打包部署](deploy_package)
 
