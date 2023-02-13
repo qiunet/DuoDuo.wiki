@@ -1,4 +1,4 @@
-# 配置文件
+# 业务配置文件
 &emsp;&emsp;业务的运行, 有许多服务本身需要的数据配置. 大部分采用`hocon`或者`properties`! `properties`作为老牌配置使用的文件格式, 其缺点也非常明显. 不能中文注释, key的命名没有层次感等. 而这些在hocon中都得到了改善, 所以`DuoDuo`虽然也支持`properties`, 但是推荐使用`hocon`.
 
 ## 注解

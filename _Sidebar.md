@@ -16,7 +16,7 @@
 14. [基础代码的生成](project_init)
 15. [proto文件的生成](proto_generate)
 16. [游戏配置读取](cfg_reader)
-17. [配置文件](config)
+17. [业务配置文件](config)
 18. [定时调度](quartz)
 19. [奖励消耗格式](reward_consume)
 20. [条件格式](condition)
