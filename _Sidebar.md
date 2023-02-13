@@ -26,11 +26,13 @@
 24. [行为树配置导出](behavior_config)
 25. [客户端连接](client_connection)
 26. [断线重连处理](reconnection)
-27. [压力测试](stress_testing)
-28. [数学公式](formula)
-29. [敏感词处理](bad_word)
-30. [整体服务组织结构](server_struction)
-31. [DTools工具](dtools)
+27. [数据异步落地](async_update_db)
+28. [压力测试](stress_testing)
+29. [数学公式](formula)
+30. [敏感词处理](bad_word)
+31. [整体服务组织结构](server_struction)
+32. [部署打包](deploy_package)
+33. [DTools工具](dtools)
     
 ### 附录
 1. [游戏压测数据](stress_testing_record)
@@ -39,7 +41,8 @@
 4. [KcpNetty](kcp_netty)
 5. [分布式Redis锁](redis_lock)
 6. [Netty flush做了什么](netty_flush)
-7. [Kcp是如何保证可靠的?](reliable_kcp)
+7. [ChannelPipeline是如何工作的?](ChannelPipeline)
+8. [Kcp是如何保证可靠的?](reliable_kcp)
 
 
 ### 示例
