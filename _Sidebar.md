@@ -26,7 +26,7 @@
 24. [行为树配置导出](behavior_config)
 25. [客户端连接](client_connection)
 26. [断线重连处理](reconnection)
-27. [数据异步落地](async_update_db)
+27. [业务数据处理](data)
 28. [压力测试](stress_testing)
 29. [数学公式](formula)
 30. [敏感词处理](bad_word)
