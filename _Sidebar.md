@@ -43,6 +43,7 @@
 6. [Netty flush做了什么](netty_flush)
 7. [ChannelPipeline是如何工作的?](ChannelPipeline)
 8. [Kcp是如何保证可靠的?](reliable_kcp)
+9. [Netty怎么侦测内存泄露的?](netty_momery_leak)
 
 
 ### 示例
