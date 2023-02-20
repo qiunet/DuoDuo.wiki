@@ -45,6 +45,8 @@
 7. [Kcp是如何保证可靠的?](reliable_kcp)
 8. [Netty怎么侦测内存泄露的?](netty_momery_leak)
 9. [UDP路由穿透怎么实现?](route_penetration)
+10. [ByteBufAllocator怎么工作的?](bytebuf_allocator)
+11. [物理同步有哪些?](physical_sync)
 
 
 ### 示例
