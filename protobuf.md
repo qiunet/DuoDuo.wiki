@@ -70,3 +70,9 @@ message Test2 {
  * TestJsonAndProtobuf.testJsonDeserialize      thrpt    3  1989813.290 ± 580257.673  ops/s
  * TestJsonAndProtobuf.testProtobufDeserialize  thrpt    3  9700656.278 ± 782471.226  ops/s
   `````
+
+  ## 参考
+  [1] [https://protobuf.dev/programming-guides/encoding/](https://protobuf.dev/programming-guides/encoding/) google protobuf encoder  
+
+  
+  [2] [https://en.wikipedia.org/wiki/Type-length-value](https://en.wikipedia.org/wiki/Type-length-value) wiki TLV
