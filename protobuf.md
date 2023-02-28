@@ -57,3 +57,16 @@ message Test2 {
 在这个message中, test的`field_number`为`1`, 类型为message, 数据`ID=2`的类型.
 其tag计算为: `1 << 3 | 2 = 10`, 因为描述类型为message, 需要写入`LEN = 9`, 之后中括号里面的数据就是`示例一`的数据!   
 `num`的`field_num = 2`, `int32`属于`ID=1`的类型, 其tag计算为: `2 << 3 | 0 = 16` VARINT没有需要length, 直接读取值为 `5`!
+
+## 其它
+1. 因为一个byte只有`7bit`用来表示真实数字, 如果存储数字比较大, 则不会省流! 存储负数因为有符号数字的表示方式问题, 甚至数据长度更大!
+2. 如果存储string, 存储字节数差不多! 所以protobuf除了方便, 和自定义字节流协议数据量差不多!
+3. protobuf 和 json序列化速度差不多, 但是反序列化的速度快5倍的样子!
+  `````
+   * Benchmark                                     Mode  Cnt        Score        Error  Units
+ * TestJsonAndProtobuf.testJsonSerialize        thrpt    3  2845000.715 ± 287498.223  ops/s
+ * TestJsonAndProtobuf.testProtobufSerialize    thrpt    3  2423221.545 ± 252700.364  ops/s
+ *
+ * TestJsonAndProtobuf.testJsonDeserialize      thrpt    3  1989813.290 ± 580257.673  ops/s
+ * TestJsonAndProtobuf.testProtobufDeserialize  thrpt    3  9700656.278 ± 782471.226  ops/s
+  `````
