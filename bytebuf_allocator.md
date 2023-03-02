@@ -16,24 +16,60 @@ public class Test {
 ````
 ## 整体结构
 `PooledByteBufAlloctor`主要用到了如下几个类:  
+* `PooledByteBufAlloctor`
 * `PoolArena`
 * `PoolChunk`
 * `PoolSubpage`
 * `PoolChunkList`
 ### 结构图
-![]()
+![PooledByteBufAlloctor](img/pooledByteBufAlloctor.png)
 
-### PoolChunkList
-&emsp;&emsp;PoolArena 里面定义了6个`PoolChunkList`呈链表结构, 分别代表可以存放容量0% ~ 24%, 25% ~ 50% ... 75% ~ 100%的`PoolChunk`.  当一个`PoolChunk`添加或者容量变动时候, 链表会判断剩余容量, 将   `PoolChunk`转移到对应的`PoolChunkList`中!
-### PoolSubpage分配方式
+## PooledByteBufAlloctor
+ ### 默认值
+ 	- 构造参数:
+		- nHeapArena    默认 cpu核数 x 2
+		- nDirectArena  默认 cpu核数 x 2
+
+	- smallCacheSize    默认 256
+	- normalCacheSize   默认 64
+	- pageSize          默认 8192
+	- maxOrder          默认11
+	- chunkSize         pageSize << maxOrder  也就是16M
+	- pageShifts        31 - pageSize 二进制头前0的数量 默认就是13
+
+### 定时回收
+trimCurrentThreadCache() 
+> 将当前`PoolThreadLocalCache` 缓存的`ByteBuffer` 释放回`PoolArena`! 默认不开启, 需要打开参数, 
+
+
+## PoolArena
+
+
+## PoolChunkList
+&emsp;&emsp;PoolArena 里面定义了6个`PoolChunkList`呈链表结构, 分别代表可以存放容量0% ~ 24%, 25% ~ 50% ... 75% ~ 100%的`PoolChunk`.  当一个`PoolChunk`添加或者容量变动时候, 链表会判断剩余容量, 将   `PoolChunk`转移到对应的`PoolChunkList`中! 
+
+````java
+// 添加时候. 判断容量
+// 如果容量区间不是本 PoolChunkList, 则转到下一个 PoolChunkList
+void add(PoolChunk<T> chunk) {
+    if (chunk.freeBytes <= freeMinThreshold) {
+        nextList.add(chunk);
+        return;
+    }
+    add0(chunk);
+}
+````
+
+## PoolSubpage分配方式
 &emsp;&emsp;当请求一个ByteBuf时候, 传入一个`capacity`
 1. 首先通过计算, 得出`sizeIdx` , 如果小于`smallMaxSizeIdx`继续.
 2. Netty 会先找出大于`capacity`的在`sizeIdx2sizeTab`中的最小值`a`! 
 3. 寻找`pageSize`和`a`在`pageIdx2sizeTab`的最小公倍数`b`!
 4. `PoolSubpage`的总容量为`b`, 可以分配`b / a`个ByteBuf!
 
+
 ## PoolChunk
 &emsp;&emsp; `PoolChunk` 是分配一个`chunkSize(默认16M)`的内存,  `PoolChunk`会将该内存切割为大小不等的多个小内存, 具体规则为: 前`8`个为`16`byte, 第`9`个从`32`开始, 每4个以前面值*2往后分配 **(32, 64, 128, 256, ... 1048576, 2097152)**, 直到正好将16M分配完毕. 分配的结果保存在 `PoolArena` 的`sizeIdx2sizeTab`!
 
 ### 内存储存结构
-![]()
+![memory_constructor](img/PoolArena_Chunk.png)
