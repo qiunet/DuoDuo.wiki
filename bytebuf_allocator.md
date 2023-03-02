@@ -1,1 +1,39 @@
 # PooledByteBufAllocator 如何工作的?
+## 简介
+&emsp;&emsp;`PooledByteBufAlloctor` 是`Netty`进行`ByteBuf`分配的主要类, 其通过`PoolThreadLocalCache` 持有的`PoolArena`对象, 会持有若干个`PoolChunk` 来进行内存的分配和回收!   
+&emsp;&emsp;为了更加细化的管理好各个大小的内存分配, `PoolChunk`通过将一个大的内存块(默认16M), 进行各种切割细分成若干个`PageSize`(默认8192)大小, 然后通过`PoolSubpage`管理比较小的内存分配! 较大的通过`PoolChunk`直接分配! 超出`PoolChunk`分配大小的, 直接分配后, 不进行缓存!  
+&emsp;&emsp;可以通过下面简单示例的代码跟踪进入`Netty`, 也可以固定使用几个`capacity`, 观察`Netty`进行大内存和小内存的分配规则!
+````java
+public class Test {
+
+   @org.junit.jupiter.api.Test
+   public void test() {
+      int capacity = ThreadLocalRandom.current().nextInt(1, 1024 * 1024 * 10);
+      ByteBuf byteBuf = PooledByteBufAllocator.DEFAULT.directBuffer(capacity);
+      byteBuf.release();
+   }
+}
+````
+## 整体结构
+`PooledByteBufAlloctor`主要用到了如下几个类:  
+* `PoolArena`
+* `PoolChunk`
+* `PoolSubpage`
+* `PoolChunkList`
+### 结构图
+![]()
+
+### PoolChunkList
+&emsp;&emsp;PoolArena 里面定义了6个`PoolChunkList`呈链表结构, 分别代表可以存放容量0% ~ 24%, 25% ~ 50% ... 75% ~ 100%的`PoolChunk`.  当一个`PoolChunk`添加或者容量变动时候, 链表会判断剩余容量, 将   `PoolChunk`转移到对应的`PoolChunkList`中!
+### PoolSubpage分配方式
+&emsp;&emsp;当请求一个ByteBuf时候, 传入一个`capacity`
+1. 首先通过计算, 得出`sizeIdx` , 如果小于`smallMaxSizeIdx`继续.
+2. Netty 会先找出大于`capacity`的在`sizeIdx2sizeTab`中的最小值`a`! 
+3. 寻找`pageSize`和`a`在`pageIdx2sizeTab`的最小公倍数`b`!
+4. `PoolSubpage`的总容量为`b`, 可以分配`b / a`个ByteBuf!
+
+## PoolChunk
+&emsp;&emsp; `PoolChunk` 是分配一个`chunkSize(默认16M)`的内存,  `PoolChunk`会将该内存切割为大小不等的多个小内存, 具体规则为: 前`8`个为`16`byte, 第`9`个从`32`开始, 每4个以前面值*2往后分配 **(32, 64, 128, 256, ... 1048576, 2097152)**, 直到正好将16M分配完毕. 分配的结果保存在 `PoolArena` 的`sizeIdx2sizeTab`!
+
+### 内存储存结构
+![]()
