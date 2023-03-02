@@ -33,13 +33,14 @@
 31. [敏感词处理](bad_word)
 32. [整体服务组织结构](server_struction)
 33. [部署打包](deploy_package)
-34. [DTools工具](dtools)
+34. [KcpNetty应用](kcp_netty)
+35. [DTools工具](dtools)
     
 ### 附录
 1. [游戏压测数据](stress_testing_record)
 2. [什么是零拷贝(zero copy)](zero_copy)
 3. [为什么要用对象缓存](object_pool)
-4. [KcpNetty](kcp_netty)
+4. [protobuf怎么组织数据的?](protobuf)
 5. [Netty flush做了什么](netty_flush)
 6. [ChannelPipeline是如何工作的?](ChannelPipeline)
 7. [Kcp是如何保证可靠的?](reliable_kcp)
@@ -47,7 +48,7 @@
 9. [UDP路由穿透怎么实现?](route_penetration)
 10. [PooledByteBufAllocator怎么工作的?](bytebuf_allocator)
 11. [物理同步有哪些?](physical_sync)
-12. [protobuf怎么组织数据的?](protobuf)
+
 
 
 ### 示例

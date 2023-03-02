@@ -71,5 +71,7 @@ void add(PoolChunk<T> chunk) {
 ## PoolChunk
 &emsp;&emsp; `PoolChunk` 是分配一个`chunkSize(默认16M)`的内存,  `PoolChunk`会将该内存切割为大小不等的多个小内存, 具体规则为: 前`8`个为`16`byte, 第`9`个从`32`开始, 每4个以前面值*2往后分配 **(32, 64, 128, 256, ... 1048576, 2097152)**, 直到正好将16M分配完毕. 分配的结果保存在 `PoolArena` 的`sizeIdx2sizeTab`!
 
+
+
 ### 内存储存结构
 ![memory_constructor](img/PoolArena_Chunk.png)
