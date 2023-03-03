@@ -71,6 +71,16 @@ void add(PoolChunk<T> chunk) {
 3. 寻找`pageSize`和`a`在`pageIdx2sizeTab`的最小公倍数`b`!
 4. `PoolSubpage`的总容量为`b`, 可以分配`b / a`个ByteBuf!
 
+### 分配示例
+例如我们要分配一个`10000`大小的ByteBuf
+1. 计算得出`sizeIdx` 为 `32`, 分配类型为: `smallSize`, 需要`PoolSubpage`!
+2. 计算出来`a`值为 `10240`
+3. 计算出来`b`值为 `40960` 占用`5`个`page`
+4. Netty分配一个`40960`的`PoolSubpage`, 里面可以分配4个`10240`的`element`
+5. 把`bitmap`的第一位设置为已用!
+6. 更新`handle`到`PoolChunk`
+
+
 ### bitmap
 `PoolSubpage` 大小为`n`个`page`, 包含N个`element`(`2^N`大小), 如果是分配`16Byte`的`element`时候, 一个page能够分配`8192 / 16 = 512`个`element`! bitMap是用位运算的方式来记录这里面哪些`element`已经被使用! `512`需要`8`个long才能记录完整!
 
