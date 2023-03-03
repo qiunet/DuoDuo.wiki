@@ -44,6 +44,6 @@
 DuoDuo有实现了几组ProtocolHeader, 会根据启动时候传入的port对比server.conf 进行自动选择. 
 
 ## 实现的ProtocolHeader
-* DefaultProtocolHeader 堆外默认的协议头.有重放攻击校验且普通请求不带魔数, 节省流量.
+* DefaultProtocolHeader 对外默认的协议头.有重放攻击校验且普通请求不带魔数, 节省流量.
 * CrossProtocolHeader 游戏服和玩法服的通讯协议头,基于内网, 不考虑流量问题!
 * ServerNodeProtocolHeader 服务器和服务器之间通讯协议头.
