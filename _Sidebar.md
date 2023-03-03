@@ -32,10 +32,11 @@
 30. [压力测试](stress_testing)
 31. [数学公式](formula)
 32. [敏感词处理](bad_word)
-33. [整体服务组织结构](server_struction)
-34. [部署打包](deploy_package)
-35. [KcpNetty应用](kcp_netty)
-36. [DTools工具](dtools)
+33. [GM指令](gm_command)
+34. [整体服务组织结构](server_struction)
+35. [部署打包](deploy_package)
+36. [KcpNetty应用](kcp_netty)
+37. [DTools工具](dtools)
     
 ### 附录
 1. [游戏压测数据](stress_testing_record)
@@ -48,7 +49,8 @@
 8. [Netty怎么侦测ByteBuf内存泄露的?](netty_momery_leak)
 9. [UDP路由穿透怎么实现?](route_penetration)
 10. [PooledByteBufAllocator怎么工作的?](bytebuf_allocator)
-11. [物理同步有哪些?](physical_sync)
+11. [重放攻击怎么预防?](replay_attack)
+12. [物理同步有哪些?](physical_sync)
 
 
 
