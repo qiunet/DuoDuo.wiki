@@ -44,6 +44,10 @@ trimCurrentThreadCache()
 
 ## PoolArena
 
+### new[heap/direct]Buffer(分配)
+![分配流程](img/pooled_bytebuf_alloctor.png)
+### 回收(release)
+![分配流程](img/bytebuf_release.png)
 
 ## PoolChunkList
 &emsp;&emsp;PoolArena 里面定义了6个`PoolChunkList`呈链表结构, 分别代表可以存放容量0% ~ 24%, 25% ~ 50% ... 75% ~ 100%的`PoolChunk`.  当一个`PoolChunk`添加或者容量变动时候, 链表会判断剩余容量, 将   `PoolChunk`转移到对应的`PoolChunkList`中! 
@@ -67,6 +71,8 @@ void add(PoolChunk<T> chunk) {
 3. 寻找`pageSize`和`a`在`pageIdx2sizeTab`的最小公倍数`b`!
 4. `PoolSubpage`的总容量为`b`, 可以分配`b / a`个ByteBuf!
 
+### bitmap
+`PoolSubpage` 大小为`n`个`page`, 包含N个`element`(`2^N`大小), 如果是分配`16Byte`的`element`时候, 一个page能够分配`8192 / 16 = 512`个`element`! bitMap是用位运算的方式来记录这里面哪些`element`已经被使用! `512`需要`8`个long才能记录完整!
 
 ## PoolChunk
 &emsp;&emsp; `PoolChunk` 是分配一个`chunkSize(默认16M)`的内存,  `PoolChunk`会将该内存切割为大小不等的多个小内存, 具体规则为: 前`8`个为`16`byte, 第`9`个从`32`开始, 每4个以前面值*2往后分配 **(32, 64, 128, 256, ... 1048576, 2097152)**, 直到正好将16M分配完毕. 分配的结果保存在 `PoolArena` 的`sizeIdx2sizeTab`!
