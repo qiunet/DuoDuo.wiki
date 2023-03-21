@@ -51,7 +51,8 @@
 10. [PooledByteBufAllocator怎么工作的?](bytebuf_allocator)
 11. [火焰图怎么看性能瓶颈?](flame_graph)
 12. [内存dump分析](memory_analyzer)
-13. [物理同步有哪些?](physical_sync)
+13. [寻路算法](pathfinding)
+14. [物理同步有哪些?](physical_sync)
 
 
 
