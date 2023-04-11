@@ -37,6 +37,7 @@
 35. [部署打包](deploy_package)
 36. [KcpNetty应用](kcp_netty)
 37. [DTools工具](dtools)
+38. [Git开发流程](git_flow)
     
 ### 附录
 1. [游戏压测数据](stress_testing_record)
