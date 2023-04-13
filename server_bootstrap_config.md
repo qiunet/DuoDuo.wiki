@@ -3,7 +3,7 @@
 &emsp;&emsp;启动服务器代码中, 给`BootstrapServer.listener()`的参数配置. 支持一个端口, 四种协议.使用`ServerBootStrapConfig.newBuild(serverName, port)`获得Builder, 然后可以在Builder里面set自己需要的协议配置对象
 
 ## 支持参数
-* protocolHeader 自定义协议头
+* protocolHeader 自定义协议头 默认 `DefaultProtocolHeader`
 * readIdleCheckSeconds 读闲置秒数
 * maxReceivedLength 最大包长度. 
 * startupContext 启动上下文对象
