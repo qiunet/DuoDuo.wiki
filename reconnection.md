@@ -8,7 +8,7 @@
 ![断线重连示意图](img/reconnection_illustration.jpg)
 
 ## 原理
-重连是将新的PlayerActor的DSession替换到老的PlayerActor(如果有)里面. 相关的Message和各种绑定数据都加过来, 并销毁老的PlayerActor.  
+重连是将新的PlayerActor的DSession替换到老的PlayerActor(如果有)里面. 相关的Message和各种绑定数据都加过来, 并销毁新的的PlayerActor.  
 如果业务判断该登录是断线重连, 则需要调用`org.qiunet.flash.handler.common.player.UserOnlineManager#reconnect` 进行替换!  
 
 如果重连失效, 需要推送对应错误码或者推送协议: ReConnectInvalidPush, 此时客户端需要重新走正常登录流程.
