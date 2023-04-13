@@ -1,7 +1,7 @@
 # 客户端连接
 
 > 服务器支持 `TCP`、`KCP`、`WebSocket`、`Http`. 4种协议类型, 其中`Http`为短连接, 其它都为长连接协议类型!   
->  服务器长连接协议使用`protobuf`格式进行序列化和发序列化.
+>  服务器长连接协议使用`protobuf`格式进行序列化和反序列化.
 ![示意图](img/login_illustration.jpg)
 
 
