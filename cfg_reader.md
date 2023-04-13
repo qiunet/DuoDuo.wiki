@@ -31,9 +31,19 @@ Cfg中读取配置支持的数据结构：
 * `Rewards`： 物品奖励类，格式：[{"id":ID, "value":数量},{"id":ID, "value":数量}]  
 * `Consumes`： 物品消耗类，格式：[{"id":ID, "value":数量, "banReplace":是否禁止替换(0/1/true/false/yes/no) },{"id":ID, "value":数量}]
 
+## 加载沙盒(ILoadSandbox)
+为了避免加载中的错误配置数据污染了运行时配置数据. DuoDuo提供了沙盒功能, 允许在加载过程中进行初始化以及检查, 并且只要有异常抛出, 即终止加载配置替换到运行时配置!
+
+## 其他接口
+> `ICfgCustomInit`和`ICfgCheck`都是在沙盒环境里进行.`ICfgCustomInit`优先执行数据内部自定义的初始化, `ICfgCheck`负责最终的数据检查.   
+> 两个接口都提供了`ILoadSandbox`, 所有获取数据和检查都只允许从`sandbox`获取!
+ 
+* `ICfgCustomInit`：加载后置接口，用于在数据加载完成后可进行数据依赖修正
+* `ICfgCheck`：配置检查接口，用于检测配置数据的正确性
+* `ISortable`：排序接口，对Cfg的列表结构进行排序
+
 
 ## Convert
-
 Cfg中的自定义数据类型需要自定义转换类Convert，根据类型选择继承Convert的基类，并重写`fromString(Field field, String str)`方法返回解析后的数据对象
 
 * `BaseObjConvert`：Object子类的转换基类
@@ -81,12 +91,6 @@ Cfg中的自定义数据类型需要自定义转换类Convert，根据类型选�
         }
     }
 ```
-
-## 其他接口
-* `ICfgCheck`：配置检查接口，用于检测配置数据的正确性
-* `IAfterLoad`：加载后置接口，用于在数据加载完成后可进行数据依赖修正
-* `ISortable`：排序接口，对Cfg的列表结构进行排序
-
 
 ## 完整示例
 
