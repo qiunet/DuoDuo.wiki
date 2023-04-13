@@ -16,7 +16,7 @@
     * IAsyncHttpHandler
     * ISyncHttpHandler
   
-   Handler 需要额外实现上面的端口以得到对应的处理方式!
+   Handler 需要额外实现上面的接口以得到对应的处理方式!
 
 
 * 长连接(KCP WS TCP)
