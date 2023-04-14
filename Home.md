@@ -19,6 +19,14 @@
 * Rsp     Rsponse 响应
 * Push    推送
 
+## 协议支持
+**支持一个端口上启动多协议的监听!**  
+
+| 是否支持     | Tcp | Kcp | WebSocket | Http |
+|----------|-----|-----|-----------|------|
+| Protobuf | √   | √   | √         | √    |
+| Json     | x   | x   | x         | √    |
+
 ## 使用先从 [开发准备](develop_prepare) 开始!
 
 
