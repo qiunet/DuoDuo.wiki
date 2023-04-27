@@ -60,6 +60,7 @@ DuoDuo有实现了几组ProtocolHeader, 会根据启动时候传入的port对比
 ### API:
 `IPersistConnRequest#sendMessage(IChannelData)`
 `IPersistConnRequest#sendMessage(IChannelData, boolean)`
+
 使用示例: `context.sendMessage(LoginResponse.valueOf(loginInfos));`
 
 
