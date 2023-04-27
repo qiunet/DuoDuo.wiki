@@ -45,5 +45,21 @@ DuoDuo有实现了几组ProtocolHeader, 会根据启动时候传入的port对比
 
 ## 实现的ProtocolHeader
 * `DefaultProtocolHeader` 对外默认的协议头. 普通请求不带魔数, 节省流量.
+* `SequenceIdProtocolHeader` 有序列数字的协议头. 可以绑定请求  响应
 * `CompatibleProtocolHeader` 兼容`DuoDuo6`老协议
 * `NodeProtocolHeader` 服务器node间通讯使用. 
+
+## `SequenceIdProtocolHeader`
+使用有序号的协议头,可以将客户端的请求序号在某种方式下, 重新下发给客户端! 让客户端能够绑定请求和响应!   
+### 好处
+1. 客户端知道某个错误是哪个请求导致的!
+2. 客户端得到响应时候, 能拿到请求的数据. 不用搞服务器透传!
+   
+### 需要注意:
+响应的包或者throw 的 `StatusResultException`都需要在`IHandler`的处理线程. 如果异步了, `IPersistConnRequest` 就会被回收! 
+### API:
+`IPersistConnRequest#sendMessage(IChannelData)`
+`IPersistConnRequest#sendMessage(IChannelData, boolean)`
+使用示例: `context.sendMessage(LoginResponse.valueOf(loginInfos));`
+
+
