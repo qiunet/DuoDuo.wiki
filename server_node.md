@@ -8,5 +8,5 @@
 服务进程间通讯基本靠事件, 不需要定义协议!   
 调用`ServerNode.fireCrossEvent(event)` 即可!
 
-## Transaction
-服务间事件是单向的, 如果有时候想像HTTP那种, 有对方的回应, 可以使用`TransactionManager.beginTransaction`, 有多种实现形式!
+## Rpc
+服务间事件是单向的, 如果有时候想像HTTP那种, 有对方的回应, 可以使用`RpcManager.rpcCall`, 有多种实现形式! 
