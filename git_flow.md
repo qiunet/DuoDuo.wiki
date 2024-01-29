@@ -20,10 +20,11 @@
   `hjp/feature_功能名`!
 
 ### 开发完毕
-1. 自己先将`个人目录/feature_功能名`合并到`个人目录/develop`
-2. 请求主管将个人目录的`develop`合并到`develop`
-3. 如果需要发布开发服, 主管需要将`develop`合并到`master`
-4. 操作`jenkins`发布
+1. 自己先将`个人目录/feature_功能名`  合并到`个人目录/develop`
+2. 将 `develop` `rebase` 到 `个人目录/develop`
+3. 请求主管将个人目录的`develop`合并到`develop`
+4. 如果需要发布开发服, 主管需要将`develop`合并到`master`
+5. 操作`jenkins`发布
 
 ###  封板
 > 封板后, 需要将`master`分支切一个到`stables`, 命名为: `stables/版本号_yyMMdd`, 其中`yyMMdd`为日期格式!
