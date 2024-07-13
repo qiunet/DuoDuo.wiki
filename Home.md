@@ -29,8 +29,11 @@
 
 ## 使用先从 [开发准备](develop_prepare) 开始!
 
+#### 系统架构图
+![系统架构图](https://github.com/qiunet/DuoDuo/raw/master/all/img/ServerConstructor.png)
 
-![服务器项目结构](https://github.com/qiunet/DuoDuo/raw/master/all/img/ServerConstructor.png)
+#### 项目架构图
+![项目架构图](https://github.com/qiunet/DuoDuo/raw/master/all/img/ProjectConstructor.png)
 
 
 ## [DuoDuo示例工程](https://github.com/qiunet/DuoDuoExample)
